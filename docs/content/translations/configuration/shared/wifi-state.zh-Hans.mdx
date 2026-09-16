@@ -2,6 +2,12 @@
 title: Wi-Fi 状态
 ---
 
+<Callout type="info" title="sing-box 1.14.0 中的更改">
+
+➕ macOS 支持
+
+</Callout>
+
 <Callout type="info" title="sing-box 1.13.0 中的更改">
 
 ➕ Linux 支持  
@@ -16,7 +22,7 @@ sing-box 可以监控 Wi-Fi 状态，以启用基于 `wifi_ssid` 和 `wifi_bssid
 | 平台            | 支持              | 备注           |
 |-----------------|------------------|----------------|
 | Android         | ✅ | 仅图形客户端    |
-| Apple 平台      | ✅ | 仅图形客户端    |
+| Apple 平台      | ✅ | 图形客户端；macOS 亦可通过 `ipconfig` |
 | Linux           | ✅ | 需要支持的守护进程 |
 | Windows         | ✅ | WLAN API       |
 | 其他            | ❌ |                |
@@ -35,3 +41,9 @@ sing-box 可以监控 Wi-Fi 状态，以启用基于 `wifi_ssid` 和 `wifi_bssid
 ### Windows
 
 使用 Windows WLAN API。
+
+### macOS
+
+<Callout type="info" title="自 sing-box 1.14.0 起" />
+
+在图形客户端之外，通过 `networksetup -listallhardwareports` 找到 Wi-Fi 接口，并从 `ipconfig getsummary` 读取 SSID 与 BSSID，无需定位权限。状态在接口变化时刷新，并每 15 秒轮询一次。

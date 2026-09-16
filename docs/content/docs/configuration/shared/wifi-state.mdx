@@ -2,6 +2,12 @@
 title: Wi-Fi State
 ---
 
+<Callout type="info" title="Changes in sing-box 1.14.0">
+
+➕ macOS support
+
+</Callout>
+
 <Callout type="info" title="Changes in sing-box 1.13.0">
 
 ➕ Linux support  
@@ -16,7 +22,7 @@ sing-box can monitor Wi-Fi state to enable routing rules based on `wifi_ssid` an
 | Platform        | Support          | Notes                    |
 |-----------------|------------------|--------------------------|
 | Android         | ✅ | In graphical client      |
-| Apple platforms | ✅ | In graphical clients     |
+| Apple platforms | ✅ | In graphical clients; macOS also with `ipconfig` |
 | Linux           | ✅ | Requires supported daemon |
 | Windows         | ✅ | WLAN API                 |
 | Others          | ❌ |                          |
@@ -35,3 +41,9 @@ The following backends are supported and will be auto-detected in order of prior
 ### Windows
 
 Uses Windows WLAN API.
+
+### macOS
+
+<Callout type="info" title="Since sing-box 1.14.0" />
+
+Outside the graphical client, the Wi-Fi interface is found with `networksetup -listallhardwareports` and its SSID and BSSID are read from `ipconfig getsummary`, which does not require the location permission. The state is refreshed on interface changes and polled every 15 seconds.
