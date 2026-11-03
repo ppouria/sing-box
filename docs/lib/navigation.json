@@ -204,6 +204,8 @@
       "tailcat",
       "tor",
       "ssh",
+      "dnstt",
+      "masterdns",
       "mieru",
       "dns",
       "selector",
