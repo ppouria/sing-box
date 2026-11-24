@@ -788,6 +788,7 @@ func (s *AutoSelector) pinnedFor(network string, byTag map[string]*rankedNode) a
 func (s *AutoSelector) loop() {
 	// Probe the active set straight away so the first pick is informed rather
 	// than inherited from the ranking prior.
+	lastRound := time.Now()
 	s.runRound(true)
 
 	ticker := time.NewTicker(s.interval)
@@ -810,6 +811,14 @@ func (s *AutoSelector) loop() {
 			// The recovery goroutine owns probing while suspended.
 			continue
 		}
+		now := time.Now()
+		if !urgent && !sleepDue(lastRound, now, s.interval, s.interval*sleepRoundStretch) {
+			s.access.Lock()
+			s.nextRoundAt = now.Add(s.interval)
+			s.access.Unlock()
+			continue
+		}
+		lastRound = now
 		s.runRound(urgent)
 		s.sweepStale()
 		s.access.Lock()
@@ -903,6 +912,8 @@ func (s *AutoSelector) watchLoop() {
 	defer ticker.Stop()
 	pauseCallback := pause.RegisterTicker(s.pause, ticker, s.watchInterval, nil)
 	defer s.pause.UnregisterCallback(pauseCallback)
+	sleepInterval := max(sleepWatchInterval, s.watchInterval)
+	var lastWatch time.Time
 	for {
 		select {
 		case <-s.close:
@@ -912,6 +923,11 @@ func (s *AutoSelector) watchLoop() {
 		if s.isSuspended() {
 			continue
 		}
+		now := time.Now()
+		if !sleepDue(lastWatch, now, s.watchInterval, sleepInterval) {
+			continue
+		}
+		lastWatch = now
 		// Real traffic answering since the last tick already says what the probe would.
 		if detour := s.selectedFor(N.NetworkTCP); detour != nil && !s.serving(detour.Tag()) {
 			s.watchSelected(detour)
@@ -1086,9 +1102,9 @@ func (s *AutoSelector) runRound(urgent bool) {
 // covers the active tier, and the bench rotation can take half an hour, yet a member that works only on the new
 // network is exactly the one the old ranking left on the bench. It commits a batch at a time, so a working member
 // is picked as soon as it answers. At most once per bench interval, so a flapping network costs at most twice the
-// steady probing; resumed after a suspension.
+// steady probing; held while the screen is off, and resumed after a suspension.
 func (s *AutoSelector) sweepStale() {
-	if s.pause.IsPaused() {
+	if isScreenOff() || s.pause.IsPaused() {
 		return
 	}
 	s.access.Lock()
@@ -1476,6 +1492,7 @@ func (s *AutoSelector) recoveryLoop() {
 	var (
 		lastAttempt    time.Time
 		lastOptimistic time.Time
+		lastIteration  time.Time
 		lastIndex      = -1
 	)
 	for {
@@ -1487,6 +1504,11 @@ func (s *AutoSelector) recoveryLoop() {
 		if !s.isSuspended() {
 			return
 		}
+		now := time.Now()
+		if !sleepDue(lastIteration, now, recoveryInterval, sleepRecoveryInterval) {
+			continue
+		}
+		lastIteration = now
 		index := s.defaultInterfaceIndex()
 		if index < 0 {
 			backoff = recoveryInterval
@@ -1499,7 +1521,6 @@ func (s *AutoSelector) recoveryLoop() {
 			lastAttempt = time.Time{}
 		}
 
-		now := time.Now()
 		ready := index >= 0
 		if ready && s.suspendedFor(now) < osResumeGrace {
 			ready = (s.connectURL == "" || s.connectivityOK(true)) && s.upstreamOK(true)
