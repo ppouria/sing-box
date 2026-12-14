@@ -208,7 +208,7 @@ require (
 	zombiezen.com/go/capnproto2 v2.18.2+incompatible // indirect
 )
 
-replace github.com/sagernet/wireguard-go => github.com/throneproj/wireguard-go v0.0.0-20261126125753-d7dafa30c13f
+replace github.com/sagernet/wireguard-go => github.com/throneproj/wireguard-go v0.0.0-20261214000550-5bc9460e784f
 
 replace github.com/sagernet/sing => github.com/throneproj/sing v0.9.4-0.20261206125103-760e2b01c326
 

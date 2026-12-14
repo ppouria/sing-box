@@ -393,8 +393,8 @@ github.com/throneproj/sing v0.9.4-0.20261206125103-760e2b01c326 h1:Ivnpfn1bTmZDY
 github.com/throneproj/sing v0.9.4-0.20261206125103-760e2b01c326/go.mod h1:K3Owt3xPhHugvlnlPPxZJ/exXdaJfEPOTNorGk4AXjo=
 github.com/throneproj/sing-openvpn v0.1.1-0.20261212170648-052737a77a85 h1:LTcYlUho37ZjXdlczhJWFWK3P3SeLK73vRQqNc8NjfI=
 github.com/throneproj/sing-openvpn v0.1.1-0.20261212170648-052737a77a85/go.mod h1:PWX7WygD8jpwfqfaGNySXpJYTn0SOwjBI1BKHHC2+Bw=
-github.com/throneproj/wireguard-go v0.0.0-20261126125753-d7dafa30c13f h1:9cqwHz/SmIaujUGtcnrUNg2dC8Ff4++qllrQz9fn020=
-github.com/throneproj/wireguard-go v0.0.0-20261126125753-d7dafa30c13f/go.mod h1:oFNUuxfcUjcOOiWvQ5UeEAd2eA+TEnTWH636gQOVH3o=
+github.com/throneproj/wireguard-go v0.0.0-20261214000550-5bc9460e784f h1:xi+rICnSJsiNbAby0YaQBDWo+IA3tL19asjf6ofdKbQ=
+github.com/throneproj/wireguard-go v0.0.0-20261214000550-5bc9460e784f/go.mod h1:oFNUuxfcUjcOOiWvQ5UeEAd2eA+TEnTWH636gQOVH3o=
 github.com/tidwall/gjson v1.14.2/go.mod h1:/wbyibRr2FHMks5tjHJ5F8dMZh3AcwJEMf5vlfC0lxk=
 github.com/tidwall/gjson v1.18.0 h1:FIDeeyB800efLX89e5a8Y0BNH+LOngJyGrIWxG2FKQY=
 github.com/tidwall/gjson v1.18.0/go.mod h1:/wbyibRr2FHMks5tjHJ5F8dMZh3AcwJEMf5vlfC0lxk=
