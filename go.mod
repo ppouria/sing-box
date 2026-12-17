@@ -203,8 +203,8 @@ require (
 
 tool github.com/sagernet/sing-ffi/cmd/sing-ffi
 
-replace github.com/sagernet/wireguard-go => github.com/throneproj/wireguard-go v0.0.0-20261216045236-4761b007e6a6
+replace github.com/sagernet/wireguard-go => github.com/ppouria/wireguard-go v0.0.0-20261216045236-4761b007e6a6
 
-replace github.com/sagernet/sing => github.com/throneproj/sing v0.9.4-0.20261216045219-ebb6ef6d4610
+replace github.com/sagernet/sing => github.com/ppouria/sing v0.9.4-0.20261216045219-ebb6ef6d4610
 
-replace github.com/sagernet/sing-openvpn => github.com/throneproj/sing-openvpn v0.1.1-0.20261216050236-625d83a3d5c1
+replace github.com/sagernet/sing-openvpn => github.com/ppouria/sing-openvpn v0.1.1-0.20261216050236-625d83a3d5c1
