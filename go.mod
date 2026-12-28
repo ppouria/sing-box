@@ -188,3 +188,5 @@ replace github.com/sagernet/sing-wireguard => github.com/throneproj/sing-wiregua
 replace github.com/sagernet/sing-openvpn => github.com/throneproj/sing-openvpn v0.1.1-0.20261228151341-9ff963b79814
 
 replace github.com/sagernet/sing-openconnect => github.com/throneproj/sing-openconnect v0.1.1-0.20261228151342-57bd47389859
+
+replace github.com/sagernet/sing-netbird => github.com/throneproj/sing-netbird v0.0.0-20261228211450-f73c4e91e4d7
