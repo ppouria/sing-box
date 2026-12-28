@@ -75,6 +75,12 @@ type AutoSelectorOutboundOptions struct {
 	Baselines     []badoption.Duration `json:"baselines,omitempty"`
 	Expected      int                  `json:"expected,omitempty"`
 
+	// PoolSize limits how many members are kept up with at a time. Once none of them answers, the next ones in order
+	// take their place, going round after the last. Zero keeps up with all.
+	PoolSize int `json:"pool_size,omitempty"`
+	// IdleTimeout stops the checks after that long without a connection; the next one resumes them. Zero never stops.
+	IdleTimeout badoption.Duration `json:"idle_timeout,omitempty"`
+
 	// Strategy "priority" uses the highest-priority healthy member instead of the
 	// best measured one, and moves back up to a recovered member only after it has
 	// passed FailbackChecks checks in a row and FailbackDelay since its last failure.

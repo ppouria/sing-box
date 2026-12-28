@@ -238,6 +238,21 @@ func (h *memberHealth) stats(now time.Time) memberStats {
 	return stats
 }
 
+func (h *memberHealth) tier(stats memberStats, now time.Time) int {
+	switch {
+	case h.inCooldown(now):
+		return tierCooldown
+	case stats.All == 0:
+		return tierUntested
+	case !stats.Alive():
+		return tierDead
+	case h.stall.heldOut(now):
+		return tierStalled
+	default:
+		return tierHealthy
+	}
+}
+
 func (h *memberHealth) inCooldown(now time.Time) bool {
 	return now.Before(h.cooldownUntil)
 }
